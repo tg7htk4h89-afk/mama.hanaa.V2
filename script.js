@@ -684,8 +684,16 @@
       $("#questionText").textContent = q.question;
     }
 
+    // ارجع الوقت حسب صعوبة السؤال (يدعم القديم: رقم واحد، والجديد: object)
+    function getQuestionTime(points) {
+      const qt = CFG.questionTime;
+      if (typeof qt === "number") return qt;
+      if (typeof qt === "object" && qt[points]) return qt[points];
+      return 30; // افتراضي
+    }
+
     function startTimer() {
-      const total = CFG.questionTime;
+      const total = getQuestionTime(state.selectedDifficulty);
       const ring = $("#timerRing");
       const circumference = 2 * Math.PI * 54;
       ring.style.strokeDasharray = circumference;
