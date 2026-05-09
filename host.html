@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الشاشة الرئيسية · مسابقات ماما هناء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Reem+Kufi:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-host">
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- =========== قاعة الانتظار ============ -->
+<section class="screen screen--lobby" data-screen="lobby">
+  <header class="host-top">
+    <a href="index.html" class="host-top__back">→ خروج</a>
+    <span class="host-top__title">مسابقات <em>ماما هناء</em></span>
+    <span class="host-top__round">قاعة الانتظار</span>
+  </header>
+
+  <div class="lobby-banner">
+    <span class="lobby-banner__eyebrow">✦ ✦ ✦</span>
+    <h1 class="lobby-banner__title">مسابقات</h1>
+    <h2 class="lobby-banner__name">ماما هناء</h2>
+    <span class="lobby-banner__eyebrow">✦ ✦ ✦</span>
+  </div>
+
+  <div class="lobby-wrap">
+    <div class="lobby-left">
+      <p class="eyebrow">شارك الرمز مع الحكم واللاعب</p>
+      <h1 class="lobby-headline">رمز اللعبة</h1>
+
+      <div class="code-display">
+        <div class="code-display__digits" id="gameCodeDisplay">— — — — — —</div>
+      </div>
+
+      <div class="qr-row">
+        <div class="qr-card">
+          <div class="qr-card__title">📱 رابط الفريقين</div>
+          <div class="qr-code" id="qrTeam"></div>
+          <button class="btn btn--ghost btn--sm" id="copyTeamLink">📋 نسخ الرابط</button>
+        </div>
+        <div class="qr-card">
+          <div class="qr-card__title">⚖️ رابط الحكم</div>
+          <div class="qr-code" id="qrJudge"></div>
+          <button class="btn btn--ghost btn--sm" id="copyJudgeLink">📋 نسخ الرابط</button>
+        </div>
+      </div>
+
+      <p class="lobby-hint" id="lobbyHint">في انتظار اتصال الجميع…</p>
+    </div>
+
+    <div class="lobby-right">
+      <div class="status-card">
+        <div class="status-pill" id="team1Status">
+          <span class="status-pill__icon">🔴</span>
+          <div>
+            <strong>الفريق الأول</strong>
+            <span id="team1StatusText">في انتظار قائد الفريق…</span>
+          </div>
+        </div>
+        <div class="status-pill" id="team2Status">
+          <span class="status-pill__icon">🔵</span>
+          <div>
+            <strong>الفريق الثاني</strong>
+            <span id="team2StatusText">في انتظار قائد الفريق…</span>
+          </div>
+        </div>
+        <div class="status-pill" id="judgeStatus">
+          <span class="status-pill__icon">⚖️</span>
+          <div>
+            <strong>الحكم</strong>
+            <span id="judgeStatusText">في انتظار الحكم…</span>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--full" id="startGameBtn" disabled>
+          <span class="btn__label">ابدأ اللعبة</span>
+          <span class="btn__arrow">←</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========== شاشة التصويت ============ -->
+<section class="screen screen--voting hidden" data-screen="voting">
+  <header class="board-top">
+    <div class="board-title" style="grid-column:1/-1;">
+      <span class="board-title__main">اختيار <em>الفئات</em></span>
+      <span class="board-title__turn" id="votingStatus">كل فريق يختار ٣ فئات من تلفونه</span>
+    </div>
+  </header>
+
+  <div class="voting-stage">
+    <div class="voting-teams">
+      <div class="voting-team voting-team--1">
+        <span class="voting-team__name" id="votingTeam1Name">الفريق ١</span>
+        <span class="voting-team__status" id="votingTeam1Status">يختار…</span>
+      </div>
+      <div class="voting-vs">VS</div>
+      <div class="voting-team voting-team--2">
+        <span class="voting-team__name" id="votingTeam2Name">الفريق ٢</span>
+        <span class="voting-team__status" id="votingTeam2Status">يختار…</span>
+      </div>
+    </div>
+    <p class="voting-hint">في انتظار إكمال التصويت من الفريقين…</p>
+  </div>
+</section>
+
+
+<!-- =========== لوحة الفئات ============ -->
+<section class="screen screen--board hidden" data-screen="board">
+  <div class="board-utility-bar">
+    <span class="board-utility-bar__code">
+      <span class="board-utility-bar__lbl">رمز اللعبة:</span>
+      <span class="board-utility-bar__val" id="boardGameCode">— — — — — —</span>
+    </span>
+    <div class="board-utility-bar__actions">
+      <button class="btn-icon" id="soundToggleBtn" title="تشغيل/كتم الصوت">🔊</button>
+      <button class="btn btn--ghost btn--sm btn--danger" id="endGameBtn">⊗ إنهاء اللعبة</button>
+    </div>
+  </div>
+
+  <header class="board-top">
+    <div class="team-card" id="hostTeam1Card">
+      <span class="team-card__lbl" id="hostTeam1Name">الفريق الأحمر</span>
+      <span class="team-card__score" id="hostTeam1Score">٠</span>
+    </div>
+
+    <div class="board-title">
+      <span class="board-title__main">مسابقات <em>ماما هناء</em></span>
+      <span class="board-title__turn" id="hostTurnIndicator">دور: الفريق الأحمر</span>
+    </div>
+
+    <div class="team-card team-card--alt" id="hostTeam2Card">
+      <span class="team-card__lbl" id="hostTeam2Name">الفريق الأزرق</span>
+      <span class="team-card__score" id="hostTeam2Score">٠</span>
+    </div>
+  </header>
+
+  <div class="board-stage">
+    <div class="board-grid" id="boardGrid">
+      <!-- الفئات والنقاط -->
+    </div>
+    <p class="board-hint">قائد الفريق يختار الفئة والنقاط من تلفونه</p>
+  </div>
+</section>
+
+
+<!-- =========== السؤال ============ -->
+<section class="screen screen--question hidden" data-screen="question">
+  <header class="question-top">
+    <div class="qcategory" id="qCategoryName">💝 الفئة</div>
+    <div class="qpoints"><span id="qPointsValue">٢٠٠</span> نقطة</div>
+    <div class="qteam">دور: <span id="qTeamTurn">الفريق</span></div>
+  </header>
+
+  <div class="question-stage">
+    <h1 class="question-text" id="questionText">السؤال…</h1>
+
+    <div class="timer-big">
+      <svg class="timer__ring" viewBox="0 0 120 120">
+        <circle class="timer__ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="timer__ring-fg" id="timerRing" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span class="timer__num" id="timerNum">٣٠</span>
+    </div>
+
+    <p class="question-hint">في انتظار قرار الحكم…</p>
+  </div>
+</section>
+
+
+<!-- =========== النتيجة ============ -->
+<section class="screen screen--result hidden" data-screen="result">
+  <div class="result-wrap">
+    <div class="result-box" id="resultBox">
+      <div class="result-icon" id="resultIcon">✓</div>
+      <h1 class="result-verdict" id="resultVerdict">إجابة صحيحة!</h1>
+      <p class="result-points" id="resultPoints">+٢٠٠ نقطة</p>
+    </div>
+
+    <div class="correct-answer-box">
+      <span class="correct-answer-label">الإجابة الصحيحة:</span>
+      <p class="correct-answer-text" id="resultCorrectAnswer">—</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========== النهاية ============ -->
+<section class="screen screen--final hidden" data-screen="final">
+  <div class="final-stage">
+    <p class="eyebrow">انتهت اللعبة</p>
+    <p class="final-label">والفائز هو</p>
+    <h1 class="champion-name" id="finalChampion">—</h1>
+
+    <div class="final-scores" id="finalScores"></div>
+
+    <div class="host-controls">
+      <button class="btn btn--primary" id="restartBtn">إعادة اللعبة</button>
+      <a class="btn btn--ghost" href="index.html">العودة للرئيسية</a>
+    </div>
+  </div>
+</section>
+
+<script src="sounds.js"></script>
+<script src="questions.js"></script>
+<script src="script.js"></script>
+<script>
+  window.MamaHanaa.initHost();
+</script>
+</body>
+</html>
